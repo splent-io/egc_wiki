@@ -1,4 +1,4 @@
-# splent-generated sha256 e2301ab02804732b78cce60ce1db3f9239adc50c1eae0cdfff3d0438c07e305f
+# splent-generated sha256 ed0730b7958c90ca3229d4b67947c9fcb0db93c66f6b20665b38d47308a80077
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -49,9 +49,13 @@ jobs:
       # The runner has no SSH key, so clones go straight to HTTPS.
       SPLENT_CLONE_TRANSPORT: https
     steps:
+      # With the tags. product:build names the image a release published
+      # only for a product with a v* tag, and a checkout of one commit has
+      # none, so the bundle it wrote built the image instead.
       - uses: actions/checkout@v4
         with:
           path: egc_wiki
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
