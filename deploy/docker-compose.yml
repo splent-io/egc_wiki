@@ -12,9 +12,12 @@ services:
     container_name: egc_wiki_web_deploy
     env_file:
     - .env
+    environment:
+      SPLENT_STORAGE_DIR: ${SPLENT_STORAGE_DIR:-/workspace/egc_wiki/storage}
     ports:
     - ${SPLENT_WEB_BIND_HOST:-0.0.0.0}:${SPLENT_WEB_PORT:-5281}:5000
     volumes:
+    - egc_wiki_web_deploy_storage:${SPLENT_STORAGE_DIR:-/workspace/egc_wiki/storage}
     - egc_wiki_web_deploy_uploads:/workspace/egc_wiki/src/egc_wiki/static/uploads
     - egc_wiki_web_deploy_protected_uploads:${PROTECTED_UPLOADS_DIR:-/workspace/egc_wiki/protected_uploads}
     - egc_wiki_web_deploy_archive:${ARCHIVE_DIR:-/workspace/egc_wiki/archive}
@@ -113,6 +116,7 @@ services:
     pull_policy: build
 volumes:
   egc_wiki_db_deploy_data: null
+  egc_wiki_web_deploy_storage: null
   egc_wiki_web_deploy_uploads: null
   egc_wiki_web_deploy_protected_uploads: null
   egc_wiki_web_deploy_archive: null
