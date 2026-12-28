@@ -1,6 +1,6 @@
 services:
   egc_wiki_web_deploy:
-    image: egc_wiki:0.1.1
+    image: egc_wiki:0.2.0
     build:
       context: ..
       dockerfile: docker/Dockerfile.egc_wiki.prod
