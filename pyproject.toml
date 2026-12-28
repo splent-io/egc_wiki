@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "egc_wiki"
 version = "0.1.1"
-description = "egc_wiki is an app built with SPLENT (https://www.splent.io)"
+description = "A course wiki with teaching material, search and an archive of past years."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
