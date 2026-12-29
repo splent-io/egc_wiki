@@ -1,4 +1,4 @@
-# splent-generated sha256 932c27460facdb3edbd746eb9703b6d51cf34eb6532372f1247d6c3686a12a33
+# splent-generated sha256 8afad3e4f65e56eb97f53b0ba823b8e7f866f65847c14a2e4ce890e8f989b18b
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -229,12 +229,16 @@ jobs:
           if [ -f "$lock" ]; then export PIP_CONSTRAINT="$PWD/$lock"; fi
           python3 - <<'PY' > runtime.txt
           import tomllib
-          with open("egc_wiki/pyproject.toml", "rb") as f:
-              data = tomllib.load(f)
+          from pathlib import Path
+          product = Path("egc_wiki")
+          data = tomllib.loads((product / "pyproject.toml").read_text())
           pins = {"splent_framework": "", "splent_cli": ""}
-          runtime = data.get("tool", {}).get("splent", {}).get("runtime") or {}
-          pins.update({name: str(spec) for name, spec in runtime.items()})
-          for name, spec in pins.items():
+          # The release of the line the product follows, then what it pins itself.
+          line = product / "splent.line.toml"
+          if line.is_file():
+              pins.update(tomllib.loads(line.read_text()).get("runtime", {}))
+          pins.update(data.get("tool", {}).get("splent", {}).get("runtime") or {})
+          for name, spec in ((n, str(s)) for n, s in pins.items()):
               extra = "[dev]" if name == "splent_framework" else ""
               spec = "==" + spec if spec[:1].isdigit() else spec
               print(name + extra + spec)
