@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "egc_wiki"
-version = "0.4.0"
+version = "0.5.0"
 description = "A course wiki with teaching material, search and an archive of past years."
 readme = "README.md"
 requires-python = ">=3.13"
